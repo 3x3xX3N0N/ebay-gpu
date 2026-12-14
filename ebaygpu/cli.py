@@ -68,6 +68,12 @@ def cmd_export(a, db):
     print("wrote", a.out)
 
 
+def cmd_page(a, db):
+    from . import page
+    page.write(db, a.out, a.days)
+    print("wrote", a.out)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="ebaygpu")
     p.add_argument("--db", default=DB)
@@ -76,9 +82,11 @@ def main(argv=None):
     r = s.add_parser("rollup"); r.add_argument("--day")
     rp = s.add_parser("report"); rp.add_argument("--days", type=int, default=30); rp.add_argument("--cond", default="used")
     e = s.add_parser("export"); e.add_argument("out")
+    pg = s.add_parser("page"); pg.add_argument("out"); pg.add_argument("--days", type=int, default=30)
     a = p.parse_args(argv)
     db = store.connect(a.db)
-    {"collect": cmd_collect, "rollup": cmd_rollup, "report": cmd_report, "export": cmd_export}[a.cmd](a, db)
+    {"collect": cmd_collect, "rollup": cmd_rollup, "report": cmd_report, "export": cmd_export,
+     "page": cmd_page}[a.cmd](a, db)
 
 
 if __name__ == "__main__":
